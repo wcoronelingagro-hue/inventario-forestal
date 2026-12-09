@@ -3,7 +3,7 @@
    registros de campo se guardan en el celular (IndexedDB). Se entregan como un paquete ZIP
    (CSV para la hoja SEGUIMIENTO del Excel + árboles nuevos + fotos) que se comparte por WhatsApp, correo o Drive. */
 'use strict';
-const VERSION_APP = '1.1.0';
+const VERSION_APP = '1.1.1';
 const INV = window.INV;
 const O = INV.orto;
 const $ = (s, r = document) => r.querySelector(s);
