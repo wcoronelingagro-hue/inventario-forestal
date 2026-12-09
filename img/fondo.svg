@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice">
+  <!-- Fondo ECOPLANTA: montañas facetadas del logo, pilas de compost con brotes y capas de suelo -->
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C5E1A5"/><stop offset="1" stop-color="#9CCC65"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7CB342"/><stop offset="1" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43A047"/><stop offset="1" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="pila" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8D6E63"/><stop offset="1" stop-color="#5D4037"/>
+    </linearGradient>
+  </defs>
+  <!-- montañas del fondo (facetadas, como el logo) -->
+  <g opacity="0.55">
+    <path d="M-10 190 L70 96 L120 150 L170 112 L250 190 Z" fill="url(#m1)"/>
+    <path d="M70 96 L95 150 L120 150 Z" fill="#AED581"/>
+    <path d="M170 112 L190 160 L250 190 L200 150 Z" fill="#AED581"/>
+    <path d="M200 190 L300 84 L350 132 L410 100 L410 190 Z" fill="url(#m1)"/>
+    <path d="M300 84 L318 140 L350 132 Z" fill="#DCEDC8"/>
+  </g>
+  <!-- montaña principal del logo (dos picos) -->
+  <g opacity="0.85">
+    <path d="M120 200 L238 112 L262 128 L292 104 L330 200 Z" fill="url(#m2)"/>
+    <path d="M238 112 L250 150 L262 128 Z" fill="#9CCC65"/>
+    <path d="M292 104 L300 150 L330 200 L280 160 Z" fill="#558B2F"/>
+    <path d="M250 150 L280 160 L262 128 Z" fill="#8BC34A"/>
+  </g>
+  <!-- colinas -->
+  <path d="M-10 214 C60 190 120 196 180 206 C250 218 320 192 410 204 L410 260 L-10 260 Z" fill="url(#m3)" opacity="0.9"/>
+  <!-- pilas de compost (camellones) con brotes -->
+  <g>
+    <path d="M18 230 C30 212 70 212 84 230 Z" fill="url(#pila)"/>
+    <path d="M96 232 C108 214 150 214 164 232 Z" fill="url(#pila)"/>
+    <path d="M236 232 C248 214 290 214 304 232 Z" fill="url(#pila)"/>
+    <path d="M316 230 C328 212 368 212 382 230 Z" fill="url(#pila)"/>
+    <g stroke="#7CB342" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M51 216 v-8 M51 211 c-4 -3 -7 -1 -8 -4 M51 209 c4 -3 7 -1 8 -4"/>
+      <path d="M130 218 v-8 M130 213 c-4 -3 -7 -1 -8 -4 M130 211 c4 -3 7 -1 8 -4"/>
+      <path d="M270 218 v-8 M270 213 c-4 -3 -7 -1 -8 -4 M270 211 c4 -3 7 -1 8 -4"/>
+      <path d="M349 216 v-8 M349 211 c-4 -3 -7 -1 -8 -4 M349 209 c4 -3 7 -1 8 -4"/>
+    </g>
+  </g>
+  <!-- capas de suelo -->
+  <path d="M-10 232 L410 232 L410 260 L-10 260 Z" fill="#6D4C41"/>
+  <path d="M-10 242 C80 238 160 246 240 241 C310 237 360 244 410 240 L410 260 L-10 260 Z" fill="#5D4037"/>
+  <path d="M-10 252 C90 249 190 255 290 251 C340 249 380 252 410 251 L410 260 L-10 260 Z" fill="#4E342E"/>
+  <g fill="#A1887F" opacity="0.6">
+    <circle cx="40" cy="238" r="1.4"/><circle cx="120" cy="246" r="1.2"/><circle cx="210" cy="237" r="1.5"/>
+    <circle cx="300" cy="247" r="1.2"/><circle cx="370" cy="236" r="1.3"/><circle cx="160" cy="254" r="1.1"/>
+  </g>
+</svg>

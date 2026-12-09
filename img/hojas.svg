@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+  <!-- trama de hojas, muy tenue, para el fondo -->
+  <g fill="#2E7D32" opacity="0.07">
+    <path d="M20 40 C20 22 36 12 52 12 C52 30 38 42 20 40 Z"/>
+    <path d="M96 92 C112 88 124 98 128 112 C112 118 98 108 96 92 Z"/>
+    <path d="M86 26 C92 18 104 18 108 26 C102 34 92 34 86 26 Z"/>
+    <path d="M26 104 C24 94 32 86 42 86 C44 96 36 104 26 104 Z"/>
+  </g>
+  <g fill="none" stroke="#2E7D32" stroke-width="1" opacity="0.08" stroke-linecap="round">
+    <path d="M21 39 L48 15"/><path d="M98 93 L125 110"/><path d="M27 103 L40 88"/>
+  </g>
+</svg>
