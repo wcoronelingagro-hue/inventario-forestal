@@ -3,11 +3,12 @@ window.INV = {
  "generado": "2026-12-09",
  "orto": {
   "archivo": "orto_inventario.jpg",
-  "ancho": 2200,
-  "alto": 2008,
-  "norte": 5.109206281172549,
-  "sur": 5.104330585687826,
-  "oeste": -72.41934110194697,
+  "ancho": 2048,
+  "alto": 1956,
+  "completa": true,
+  "norte": 5.110318367094861,
+  "sur": 5.100819502186377,
+  "oeste": -72.4239426156168,
   "este": -72.41400179283642,
   "fuente": "Ortofoto planta 26/08/2025"
  },

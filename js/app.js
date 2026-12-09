@@ -3,7 +3,7 @@
    registros de campo se guardan en el celular (IndexedDB). Se entregan como un paquete ZIP
    (CSV para la hoja SEGUIMIENTO del Excel + árboles nuevos + fotos) que se comparte por WhatsApp, correo o Drive. */
 'use strict';
-const VERSION_APP = '1.0.0';
+const VERSION_APP = '1.1.0';
 const INV = window.INV;
 const O = INV.orto;
 const $ = (s, r = document) => r.querySelector(s);
@@ -143,6 +143,7 @@ function vMapa(v) {
       <div class="banda" id="banda" hidden></div>
       <div class="ctrl">
         <button id="zMas" title="Acercar">＋</button><button id="zMenos" title="Alejar">－</button>
+        <button id="bTodo" title="Ver el mapa completo">⤢</button>
         <button id="bYo" title="Centrar en mi posición">📍</button>
         <button id="bRuta" title="Ruta sugerida" class="${E.ruta ? 'on' : ''}">〰️</button>
         <button id="bNuevo" title="Árbol nuevo">🌱</button>
@@ -164,7 +165,8 @@ function vMapa(v) {
   pintarSvg(); pintarYo(); pintarBanda();
   activarGestos();
   $('#zMas').onclick = () => zoom(1.5); $('#zMenos').onclick = () => zoom(1 / 1.5);
-  $('#bYo').onclick = () => { if (E.gps) centrar(E.gps.lat, E.gps.lon); else toast('Sin posición GPS. Active la ubicación del celular.'); };
+  $('#bTodo').onclick = verTodo;
+  $('#bYo').onclick = () => { if (E.gps) centrar(E.gps.lat, E.gps.lon, 1); else toast('Sin posición GPS. Active la ubicación del celular.'); };
   $('#bRuta').onclick = () => { E.ruta = !E.ruta; localStorage.setItem('inv_ruta', E.ruta ? '1' : '0'); $('#bRuta').classList.toggle('on', E.ruta); pintarSvg(); };
   $('#bNuevo').onclick = () => { E.borradorNuevo = null; ir('nuevo'); };
   if (E.seleccion) mostrarHoja(E.seleccion);
@@ -177,17 +179,24 @@ function aplicarTransform() {
   l.querySelectorAll('.mk').forEach(k => k.style.transform = `scale(${inv})`);
   const svg = $('#capaSvg'); if (svg) svg.querySelectorAll('[data-grosor]').forEach(e => e.setAttribute('stroke-width', e.dataset.grosor * inv));
 }
-function limitesEscala() { const c = $('#mapa').getBoundingClientRect(); const fit = Math.min(c.width / O.ancho, c.height / O.alto); return { min: fit * 0.8, max: fit * 10, fit, c }; }
+function limitesEscala() { const c = $('#mapa').getBoundingClientRect(); const fit = Math.min(c.width / O.ancho, c.height / O.alto); return { min: fit * 0.8, max: fit * 25, fit, c }; }
+/* Escala con la que la zona de los árboles llena la pantalla: referencia para acercar al guiar o al centrar. */
+function escalaArboles() {
+  const c = $('#mapa').getBoundingClientRect(), ps = arboles().map(a => aPx(a.lat, a.lon));
+  const w = Math.max(...ps.map(p => p.x)) - Math.min(...ps.map(p => p.x)), h = Math.max(...ps.map(p => p.y)) - Math.min(...ps.map(p => p.y));
+  return Math.min((c.width - 120) / Math.max(w, 50), (c.height - 190) / Math.max(h, 50));
+}
+/* Vista inicial y botón ⤢: la ortofoto COMPLETA de ECOPLANTA, centrada en el espacio libre
+   (deja 64 px a la derecha para los botones y 64 px abajo para la leyenda). */
+function verTodo() {
+  const m = E.mapa, { c } = limitesEscala();
+  const W = c.width - 64, H = c.height - 64;
+  m.s = Math.min((W - 16) / O.ancho, (H - 16) / O.alto);
+  m.tx = (W - O.ancho * m.s) / 2; m.ty = (H - O.alto * m.s) / 2; aplicarTransform();
+}
 function activarGestos() {
   const mapa = $('#mapa'), m = E.mapa;
-  const { fit, c } = limitesEscala();
-  if (!m.iniciado) {   // vista inicial: encuadrar los árboles, no toda la ortofoto
-    const ps = arboles().map(a => aPx(a.lat, a.lon));
-    const x0 = Math.min(...ps.map(p => p.x)), x1 = Math.max(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)), y1 = Math.max(...ps.map(p => p.y));
-    // márgenes en pantalla: 30 px a la izquierda, 90 px a la derecha (botones y etiquetas), 110 arriba (aviso) y 80 abajo (leyenda)
-    const s = Math.min((c.width - 120) / (x1 - x0), (c.height - 190) / (y1 - y0));
-    m.s = Math.max(fit, s); m.tx = 30 - x0 * m.s; m.ty = 110 + ((c.height - 190) - (y1 - y0) * m.s) / 2 - y0 * m.s; m.iniciado = true;
-  }
+  if (!m.iniciado) { verTodo(); m.iniciado = true; }
   aplicarTransform();
   const ptrs = new Map(); let ini = null;
   mapa.addEventListener('pointerdown', e => {
@@ -227,14 +236,15 @@ function zoom(f, cx, cy) {
   m.tx = cx - (cx - m.tx) * s / m.s; m.ty = cy - (cy - m.ty) * s / m.s; m.s = s; aplicarTransform();
 }
 function centrar(lat, lon, escalaMin) {
-  const m = E.mapa, { c, fit } = limitesEscala(); const p = aPx(lat, lon);
-  if (escalaMin) m.s = Math.max(m.s, fit * escalaMin);
+  const m = E.mapa, { c, max } = limitesEscala(); const p = aPx(lat, lon);
+  if (escalaMin) m.s = Math.min(max, Math.max(m.s, escalaArboles() * escalaMin));
   m.tx = c.width / 2 - p.x * m.s; m.ty = c.height / 2 - p.y * m.s; aplicarTransform();
 }
 function tocarMapa(e) {
   const r = $('#mapa').getBoundingClientRect(), m = E.mapa;
   const x = (e.clientX - r.left - m.tx) / m.s, y = (e.clientY - r.top - m.ty) / m.s;
   if (E.pick) {
+    if (x < 0 || y < 0 || x > O.ancho || y > O.alto) { toast('Ese punto queda fuera de la ortofoto de ECOPLANTA.'); return; }
     const ll = dePx(x, y); const cb = E.pick; E.pick = null; cb(ll); return;
   }
   if (E.seleccion) { E.seleccion = null; $('#hoja').hidden = true; document.querySelectorAll('.mk.sel').forEach(k => k.classList.remove('sel')); }
@@ -288,7 +298,7 @@ function pintarBanda() {
   }
   b.hidden = true;
 }
-function guiar(id) { E.objetivo = id; if (E.vista !== 'mapa') ir('mapa'); else { pintarSvg(); pintarBanda(); } const a = arbol(id); setTimeout(() => centrar(E.gps ? (E.gps.lat + a.lat) / 2 : a.lat, E.gps ? (E.gps.lon + a.lon) / 2 : a.lon, 3), 30); }
+function guiar(id) { E.objetivo = id; if (E.vista !== 'mapa') ir('mapa'); else { pintarSvg(); pintarBanda(); } const a = arbol(id); setTimeout(() => centrar(E.gps ? (E.gps.lat + a.lat) / 2 : a.lat, E.gps ? (E.gps.lon + a.lon) / 2 : a.lon, 1.5), 30); }
 function seleccionar(id) {
   E.seleccion = id;
   document.querySelectorAll('.mk').forEach(k => k.classList.toggle('sel', k.dataset.id === id));
@@ -368,7 +378,7 @@ function vFicha(v, { id }) {
     <div id="hist">${regs.map(r => histItem(r)).join('') || '<p class="suave">Sin registros.</p>'}</div>`;
   $('#fVisita').onclick = () => ir('visita', { id });
   $('#fGuia').onclick = () => guiar(id);
-  $('#fMapa').onclick = () => { E.seleccion = id; ir('mapa'); setTimeout(() => centrar(a.lat, a.lon, 3), 30); };
+  $('#fMapa').onclick = () => { E.seleccion = id; ir('mapa'); setTimeout(() => centrar(a.lat, a.lon, 2), 30); };
   pintarFotos(v);
   v.querySelectorAll('[data-borrar]').forEach(b => b.onclick = async () => {
     if (!confirm('¿Eliminar este registro de la app? (solo de este celular; si ya lo envió, también debe quitarlo del Excel)')) return;
