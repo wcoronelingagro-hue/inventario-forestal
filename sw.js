@@ -1,6 +1,6 @@
 /* Service worker: guarda la app en el celular para que abra y funcione sin conexión.
    Al publicar cambios (código o datos), subir VERSION para que los celulares descarguen la nueva. */
-var VERSION = 'inventario-forestal-1.0.0';
+var VERSION = 'inventario-forestal-1.1.0';
 var ARCHIVOS = ['./', 'index.html', 'manifest.json', 'css/app.css', 'js/datos.js', 'js/zip.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo_ecoplanta.png', 'img/fondo.svg', 'img/hojas.svg', 'img/orto_inventario.jpg'];
 
